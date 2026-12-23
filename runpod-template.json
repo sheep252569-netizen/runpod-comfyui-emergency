@@ -1,0 +1,14 @@
+{
+  "name": "専用 ComfyUI 緊急用 A5000・日本語",
+  "isPublic": false,
+  "isServerless": false,
+  "imageName": "REPLACE_WITH_VERIFIED_GHCR_IMAGE_DIGEST",
+  "containerDiskInGb": 30,
+  "volumeInGb": 0,
+  "volumeMountPath": "/workspace",
+  "ports": "8188/http,8888/http",
+  "env": {
+    "GLOBAL_VOLUME_PATH": "/workspace-global",
+    "RUNTIME_PATH": "/opt/runtime"
+  }
+}
