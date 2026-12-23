@@ -1,0 +1,66 @@
+name: Build and verify emergency ComfyUI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: runpod-emergency-image
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim disposable hosted-runner space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          df -h /
+      - name: Select image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Build once with pinned ComfyUI and CUDA/PyTorch base
+        run: docker build --pull -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:bootstrap" .
+      - name: CPU-only startup and persistence test, without downloading models
+        run: |
+          docker volume create runpod-smoke-global
+          start_test() {
+            docker run -d --name runpod-smoke \
+              -e RUNPOD_SMOKE_TEST=1 -e RUNPOD_ACCESS_TOKEN=ci-only-not-a-secret \
+              -e GLOBAL_VOLUME_PATH=/workspace-global -e RUNTIME_PATH=/opt/runtime \
+              -v runpod-smoke-global:/workspace-global "$IMAGE:$GITHUB_SHA"
+          }
+          start_test
+          docker exec runpod-smoke python /opt/boot/smoke_test.py || {
+            docker logs runpod-smoke; exit 1;
+          }
+          docker stop --time 40 runpod-smoke
+          docker rm runpod-smoke
+          start_test
+          docker exec runpod-smoke python /opt/boot/smoke_test.py --check-restart || {
+            docker logs runpod-smoke; exit 1;
+          }
+          docker exec runpod-smoke cat /opt/installed-packages.txt > installed-packages.txt
+          docker stop --time 40 runpod-smoke
+          docker rm runpod-smoke
+      - name: Authenticate to GHCR with the job-scoped GitHub token
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Publish only after both tests pass
+        run: |
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:bootstrap"
+          docker inspect "$IMAGE:$GITHUB_SHA" --format '{{json .RepoDigests}}' > image-digest.json
+          printf 'Image: `%s:%s`\n\n' "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          printf 'RunPod template should use the immutable digest:\n' >> "$GITHUB_STEP_SUMMARY"
+          cat image-digest.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-image-details
+          path: |
+            installed-packages.txt
+            image-digest.json
+          retention-days: 7
