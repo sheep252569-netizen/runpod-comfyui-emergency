@@ -42,7 +42,7 @@ def main():
         assert "KSampler" in json.load(response)
     with client.open("http://127.0.0.1:8188/settings") as response:
         assert json.load(response)["Comfy.Locale"] == "ja"
-    with client.open("http://127.0.0.1:8188/manager/version") as response:
+    with client.open("http://127.0.0.1:8188/v2/manager/version") as response:
         assert response.status == 200
     request = urllib.request.Request("http://127.0.0.1:8888/api/status",
                                      headers={"Authorization": "token " + token})
