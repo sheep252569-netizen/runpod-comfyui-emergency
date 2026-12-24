@@ -25,8 +25,10 @@ def prepare(global_path, runtime_path, state, comfy_root=Path('/opt/ComfyUI')):
         workflow.write_bytes((boot / 'PlantMilk_LoRA5.json').read_bytes())
     saved = state.local / 'default' / 'workflows' / workflow.name
     saved.parent.mkdir(parents=True, exist_ok=True)
-    saved.write_bytes(workflow.read_bytes())
-    shutil.copyfile(workflow, comfy_root / 'default_workflow.json')
+    # Seed once. A workflow edited and saved in ComfyUI must win on later boots.
+    if not saved.exists():
+        saved.write_bytes(workflow.read_bytes())
+    shutil.copyfile(saved, comfy_root / 'default_workflow.json')
     # User-added nodes are kept as source on Global Volume. Dependencies must be
     # baked into the image; never run arbitrary pip/install scripts at startup.
     for child in (global_path / 'custom_nodes').iterdir():

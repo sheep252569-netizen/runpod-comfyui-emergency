@@ -8,11 +8,28 @@ import types
 import unittest
 from unittest.mock import patch
 
-from plant_setup import access_token
-from test_persistence import temporary_root
+from plant_setup import access_token, prepare
+from test_persistence import temporary_root, PersistentState
 
 
 class PlantTests(unittest.TestCase):
+    def test_saved_default_workflow_survives_recreation(self):
+        with temporary_root() as root:
+            volume = root / 'global'
+            first = PersistentState(root / 'container1/user', volume / 'state/comfy-user')
+            first.restore()
+            prepare(volume, root / 'container1', first, root / 'comfy1')
+            saved = first.local / 'default/workflows/PlantMilk_LoRA5.json'
+            workflow = json.loads(saved.read_text(encoding='utf-8'))
+            next(n for n in workflow['nodes'] if n['type'] == 'KSampler')['widgets_values'][3] = 4.4
+            saved.write_text(json.dumps(workflow), encoding='utf-8')
+            first.save()
+            second = PersistentState(root / 'container2/user', volume / 'state/comfy-user')
+            second.restore()
+            prepare(volume, root / 'container2', second, root / 'comfy2')
+            restored = json.loads((root / 'comfy2/default_workflow.json').read_text(encoding='utf-8'))
+            self.assertEqual(next(n for n in restored['nodes'] if n['type'] == 'KSampler')['widgets_values'][3], 4.4)
+
     def test_persistent_key_is_reused_without_printing_again(self):
         import contextlib
         import io
