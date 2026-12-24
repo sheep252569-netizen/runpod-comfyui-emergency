@@ -57,4 +57,5 @@ def access_token(global_path):
     with path.open('x', encoding='utf-8') as handle:
         handle.write(token + '\n')
         handle.flush()
+    print('初回のみ表示する永続アクセスキー（安全に保管）: ' + token, flush=True)
     return token
