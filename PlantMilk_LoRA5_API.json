@@ -1,0 +1,207 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Plant Milk.safetensors"
+    },
+    "_meta": {
+      "title": "① チェックポイント選択"
+    }
+  },
+  "2": {
+    "class_type": "RunPodOptionalLoRA",
+    "inputs": {
+      "model": [
+        1,
+        0
+      ],
+      "clip": [
+        1,
+        1
+      ],
+      "enabled": false,
+      "lora_name": "None",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "_meta": {
+      "title": "LoRA 1：個別ON/OFF・未選択は無効"
+    }
+  },
+  "3": {
+    "class_type": "RunPodOptionalLoRA",
+    "inputs": {
+      "model": [
+        2,
+        0
+      ],
+      "clip": [
+        2,
+        1
+      ],
+      "enabled": false,
+      "lora_name": "None",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "_meta": {
+      "title": "LoRA 2：個別ON/OFF・未選択は無効"
+    }
+  },
+  "4": {
+    "class_type": "RunPodOptionalLoRA",
+    "inputs": {
+      "model": [
+        3,
+        0
+      ],
+      "clip": [
+        3,
+        1
+      ],
+      "enabled": false,
+      "lora_name": "None",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "_meta": {
+      "title": "LoRA 3：個別ON/OFF・未選択は無効"
+    }
+  },
+  "5": {
+    "class_type": "RunPodOptionalLoRA",
+    "inputs": {
+      "model": [
+        4,
+        0
+      ],
+      "clip": [
+        4,
+        1
+      ],
+      "enabled": false,
+      "lora_name": "None",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "_meta": {
+      "title": "LoRA 4：個別ON/OFF・未選択は無効"
+    }
+  },
+  "6": {
+    "class_type": "RunPodOptionalLoRA",
+    "inputs": {
+      "model": [
+        5,
+        0
+      ],
+      "clip": [
+        5,
+        1
+      ],
+      "enabled": false,
+      "lora_name": "None",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    },
+    "_meta": {
+      "title": "LoRA 5：個別ON/OFF・未選択は無効"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        6,
+        1
+      ],
+      "text": "masterpiece, best quality, adult woman, solo, portrait, elegant casual outfit, soft natural lighting, detailed face, simple background"
+    },
+    "_meta": {
+      "title": "② ポジティブ：作りたい画像"
+    }
+  },
+  "8": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        6,
+        1
+      ],
+      "text": "low quality, worst quality, blurry, bad anatomy, extra fingers, watermark, text"
+    },
+    "_meta": {
+      "title": "③ ネガティブ：避けたい特徴"
+    }
+  },
+  "9": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 896,
+      "height": 1264,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "④ 画像サイズ：896 × 1264"
+    }
+  },
+  "10": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        6,
+        0
+      ],
+      "positive": [
+        7,
+        0
+      ],
+      "negative": [
+        8,
+        0
+      ],
+      "latent_image": [
+        9,
+        0
+      ],
+      "seed": 0,
+      "steps": 28,
+      "cfg": 3.5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "⑤ 生成設定：ランダムシード"
+    }
+  },
+  "11": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        10,
+        0
+      ],
+      "vae": [
+        1,
+        2
+      ]
+    },
+    "_meta": {
+      "title": "⑥ 画像へデコード"
+    }
+  },
+  "12": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        11,
+        0
+      ],
+      "filename_prefix": "PlantMilk/%date:yyyy-MM-dd%/PlantMilk"
+    },
+    "_meta": {
+      "title": "⑦ PNG自動保存（永続）"
+    }
+  }
+}

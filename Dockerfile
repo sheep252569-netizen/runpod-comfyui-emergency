@@ -24,12 +24,12 @@ RUN python -c "import torch,torchvision; from pathlib import Path; Path('/opt/to
     && python -m pip check \
     && python -m pip freeze > /opt/installed-packages.txt
 
-COPY runtime.py smoke_test.py /opt/boot/
+COPY runtime.py smoke_test.py plant_setup.py plant_nodes.py PlantMilk_LoRA5.json /opt/boot/
 COPY README_日本語.md /opt/boot/README_日本語.md
 RUN python -m compileall -q /opt/boot && mkdir -p /opt/runtime
 WORKDIR /opt/ComfyUI
 EXPOSE 8188 8888
 HEALTHCHECK --interval=30s --timeout=5s --start-period=300s --retries=3 \
     CMD python /opt/boot/smoke_test.py --health-only
-ENTRYPOINT ["/usr/bin/tini", "--"]
+ENTRYPOINT ["/usr/bin/tini", "-s", "--"]
 CMD ["python", "/opt/boot/runtime.py"]

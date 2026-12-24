@@ -1,0 +1,724 @@
+{
+  "last_node_id": 12,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        260,
+        180
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "Plant Milk.safetensors"
+      ],
+      "title": "① チェックポイント選択"
+    },
+    {
+      "id": 2,
+      "type": "RunPodOptionalLoRA",
+      "pos": [
+        290,
+        0
+      ],
+      "size": [
+        270,
+        210
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RunPodOptionalLoRA"
+      },
+      "widgets_values": [
+        false,
+        "None",
+        0.8,
+        0.8
+      ],
+      "title": "LoRA 1：個別ON/OFF・未選択は無効"
+    },
+    {
+      "id": 3,
+      "type": "RunPodOptionalLoRA",
+      "pos": [
+        580,
+        0
+      ],
+      "size": [
+        270,
+        210
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RunPodOptionalLoRA"
+      },
+      "widgets_values": [
+        false,
+        "None",
+        0.8,
+        0.8
+      ],
+      "title": "LoRA 2：個別ON/OFF・未選択は無効"
+    },
+    {
+      "id": 4,
+      "type": "RunPodOptionalLoRA",
+      "pos": [
+        870,
+        0
+      ],
+      "size": [
+        270,
+        210
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RunPodOptionalLoRA"
+      },
+      "widgets_values": [
+        false,
+        "None",
+        0.8,
+        0.8
+      ],
+      "title": "LoRA 3：個別ON/OFF・未選択は無効"
+    },
+    {
+      "id": 5,
+      "type": "RunPodOptionalLoRA",
+      "pos": [
+        1160,
+        0
+      ],
+      "size": [
+        270,
+        210
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RunPodOptionalLoRA"
+      },
+      "widgets_values": [
+        false,
+        "None",
+        0.8,
+        0.8
+      ],
+      "title": "LoRA 4：個別ON/OFF・未選択は無効"
+    },
+    {
+      "id": 6,
+      "type": "RunPodOptionalLoRA",
+      "pos": [
+        1450,
+        0
+      ],
+      "size": [
+        270,
+        210
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            11,
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RunPodOptionalLoRA"
+      },
+      "widgets_values": [
+        false,
+        "None",
+        0.8,
+        0.8
+      ],
+      "title": "LoRA 5：個別ON/OFF・未選択は無効"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        870,
+        270
+      ],
+      "size": [
+        370,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, adult woman, solo, portrait, elegant casual outfit, soft natural lighting, detailed face, simple background"
+      ],
+      "title": "② ポジティブ：作りたい画像"
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [
+        870,
+        510
+      ],
+      "size": [
+        370,
+        180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "low quality, worst quality, blurry, bad anatomy, extra fingers, watermark, text"
+      ],
+      "title": "③ ネガティブ：避けたい特徴"
+    },
+    {
+      "id": 9,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1280,
+        470
+      ],
+      "size": [
+        260,
+        180
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        896,
+        1264,
+        1
+      ],
+      "title": "④ 画像サイズ：896 × 1264"
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [
+        1580,
+        270
+      ],
+      "size": [
+        290,
+        300
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        0,
+        "randomize",
+        28,
+        3.5,
+        "euler",
+        "normal",
+        1.0
+      ],
+      "title": "⑤ 生成設定：ランダムシード"
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [
+        1900,
+        270
+      ],
+      "size": [
+        260,
+        180
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 17
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "⑥ 画像へデコード"
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [
+        2190,
+        270
+      ],
+      "size": [
+        340,
+        380
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 19
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "PlantMilk/%date:yyyy-MM-dd%/PlantMilk"
+      ],
+      "title": "⑦ PNG自動保存（永続）"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      2,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      2,
+      1,
+      3,
+      1,
+      "CLIP"
+    ],
+    [
+      5,
+      3,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      3,
+      1,
+      4,
+      1,
+      "CLIP"
+    ],
+    [
+      7,
+      4,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      4,
+      1,
+      5,
+      1,
+      "CLIP"
+    ],
+    [
+      9,
+      5,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      5,
+      1,
+      6,
+      1,
+      "CLIP"
+    ],
+    [
+      11,
+      6,
+      1,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      12,
+      6,
+      1,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      13,
+      6,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      7,
+      0,
+      10,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      8,
+      0,
+      10,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      16,
+      9,
+      0,
+      10,
+      3,
+      "LATENT"
+    ],
+    [
+      17,
+      10,
+      0,
+      11,
+      0,
+      "LATENT"
+    ],
+    [
+      18,
+      1,
+      2,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      19,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.55,
+      "offset": [
+        50,
+        80
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -39,7 +39,18 @@ def main():
     with client.open("http://127.0.0.1:8188/system_stats") as response:
         assert "system" in json.load(response)
     with client.open("http://127.0.0.1:8188/object_info") as response:
-        assert "KSampler" in json.load(response)
+        info = json.load(response)
+        assert "KSampler" in info
+        assert info['RunPodOptionalLoRA']['input']['required']['lora_name'][0][0] == 'None'
+    with client.open("http://127.0.0.1:8188/default_workflow") as response:
+        default = json.load(response)
+        assert sum(n['type'] == 'RunPodOptionalLoRA' for n in default['nodes']) == 5
+        assert next(n for n in default['nodes'] if n['type'] == 'CheckpointLoaderSimple')['widgets_values'] == ['Plant Milk.safetensors']
+        for link_id, source, source_slot, target, target_slot, kind in default['links']:
+            by_id = {n['id']: n for n in default['nodes']}
+            assert link_id in by_id[source]['outputs'][source_slot]['links']
+            assert by_id[target]['inputs'][target_slot]['link'] == link_id
+            assert by_id[source]['outputs'][source_slot]['type'] == by_id[target]['inputs'][target_slot]['type'] == kind
     with client.open("http://127.0.0.1:8188/settings") as response:
         assert json.load(response)["Comfy.Locale"] == "ja"
     with client.open("http://127.0.0.1:8188/v2/manager/version") as response:

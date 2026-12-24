@@ -18,6 +18,7 @@ import signal
 import sys
 
 from aiohttp import ClientSession, ClientTimeout, WSMsgType, web
+from plant_setup import prepare, access_token
 
 LOG = logging.getLogger("runpod-boot")
 TEXT_SUFFIXES = {".json", ".yaml", ".yml", ".ini", ".toml", ".txt", ".css",
@@ -110,6 +111,7 @@ async def serve() -> None:
     global_path = Path(os.getenv("GLOBAL_VOLUME_PATH", "/workspace-global")).resolve()
     runtime_path = Path(os.getenv("RUNTIME_PATH", "/opt/runtime")).resolve()
     state = configure_paths(global_path, runtime_path)
+    prepare(global_path, runtime_path, state)
     jupyter_state = PersistentState(runtime_path / "jupyter" / "settings",
                                     global_path / "state" / "jupyter", seed_comfy=False)
     jupyter_state.restore()
@@ -119,7 +121,7 @@ async def serve() -> None:
         language_settings.write_text(json.dumps({"locale": "ja_JP"}), encoding="utf-8")
         jupyter_state.save()
     state_lock = asyncio.Lock()
-    token = os.getenv("RUNPOD_ACCESS_TOKEN") or secrets.token_urlsafe(32)
+    token = access_token(global_path)
     cookie_value = secrets.token_urlsafe(48)
     cookie_name = "runpod_comfy_session"
     stopping = asyncio.Event()
@@ -173,14 +175,14 @@ async def serve() -> None:
         return web.Response(content_type="text/html", text='''<!doctype html>
 <html lang="ja"><meta charset="utf-8"><title>ComfyUI にログイン</title>
 <body style="font:18px sans-serif;max-width:600px;margin:80px auto;background:#15171c;color:#eee">
-<h1>専用 ComfyUI</h1><p>Podの起動ログに表示されたアクセスキーを入力してください。</p>
-<form method="post"><input name="token" type="password" required autocomplete="off"
+<h1>専用 ComfyUI</h1><p>初回に受け取った永続アクセスキーを入力してください。Podを作り直しても同じキーを使用できます。</p>
+<form method="post"><input name="username" value="comfyui" autocomplete="username" hidden><input name="token" type="password" required autocomplete="current-password"
 style="width:95%;padding:12px"><p><button>ComfyUIを開く</button></p></form>
-<p>モデル・LoRAはまだ導入していません。</p></body></html>''')
+<p>キーは公開せず、パスワード管理アプリ等で保管してください。</p></body></html>''')
 
     async def health(request: web.Request) -> web.Response:
         try:
-            async with session.get("http://127.0.0.1:8189/system_stats",
+            async with session.get("http://127.0.0.1:8189/api/system_stats",
                                    timeout=ClientTimeout(total=3)) as response:
                 ready = response.status == 200
         except Exception:
@@ -244,7 +246,7 @@ style="width:95%;padding:12px"><p><button>ComfyUIを開く</button></p></form>
     print("\n=== 専用 ComfyUI / JupyterLab ===", flush=True)
     print("ComfyUI: RunPod Connect → HTTP 8188", flush=True)
     print("JupyterLab: RunPod Connect → HTTP 8888", flush=True)
-    print(f"アクセスキー（両画面共通・このPod専用）: {token}", flush=True)
+    print("永続アクセスキーは /workspace-global/private/access_token.txt に保管されています。", flush=True)
     print(f"永続保存先: {global_path}", flush=True)
     print("モデルとLoRAは自動ダウンロードしません。", flush=True)
 
