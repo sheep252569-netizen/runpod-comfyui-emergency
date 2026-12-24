@@ -59,6 +59,11 @@ def main():
                                      headers={"Authorization": "token " + token})
     with urllib.request.urlopen(request) as response:
         assert "connections" in json.load(response)
+    request = urllib.request.Request("http://127.0.0.1:8888/api/contents/models/checkpoints?content=1",
+                                     headers={"Authorization": "token " + token})
+    with urllib.request.urlopen(request) as response:
+        directory = json.load(response)
+        assert directory['type'] == 'directory' and directory['name'] == 'checkpoints'
     global_path = Path(os.environ["GLOBAL_VOLUME_PATH"])
     state_root = global_path / "state" / "comfy-user"
     name = "default/workflows/起動確認.json"

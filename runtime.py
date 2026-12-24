@@ -150,16 +150,19 @@ async def serve() -> None:
     jupyter_config.write_text(json.dumps({
         "ServerApp": {"ip": "0.0.0.0", "port": 8888, "port_retries": 0,
                       "open_browser": False, "allow_root": True,
-                      "root_dir": str(global_path), "allow_remote_access": True},
+                      "root_dir": str(global_path), "allow_remote_access": True,
+                      "extra_services": ["jupyter_model_routes"]},
         "IdentityProvider": {"token": token},
         "LabApp": {"default_url": "/lab", "user_settings_dir": str(jupyter_state.local),
                    "workspaces_dir": str(runtime_path / "jupyter" / "workspaces")},
     }), encoding="utf-8")
     jupyter_config.chmod(0o600)
+    jupyter_env = os.environ.copy()
+    jupyter_env["PYTHONPATH"] = str(Path(__file__).parent) + os.pathsep + jupyter_env.get("PYTHONPATH", "")
     processes = [
         await asyncio.create_subprocess_exec(*comfy_args, cwd="/opt/ComfyUI"),
         await asyncio.create_subprocess_exec(sys.executable, "-m", "jupyterlab",
-                                            "--config", str(jupyter_config)),
+                                            "--config", str(jupyter_config), env=jupyter_env),
     ]
     session = ClientSession(timeout=ClientTimeout(total=None, sock_connect=15))
 

@@ -48,7 +48,7 @@ class PlantTests(unittest.TestCase):
     def test_build_context_includes_runtime_sources(self):
         root = Path(__file__).parent
         allowed = (root / '.dockerignore').read_text().splitlines()
-        for name in ['runtime.py', 'smoke_test.py', 'plant_setup.py', 'plant_nodes.py', 'PlantMilk_LoRA5.json']:
+        for name in ['runtime.py', 'smoke_test.py', 'plant_setup.py', 'plant_nodes.py', 'jupyter_model_routes.py', 'PlantMilk_LoRA5.json']:
             self.assertIn('!' + name, allowed)
             self.assertTrue((root / name).is_file())
 
