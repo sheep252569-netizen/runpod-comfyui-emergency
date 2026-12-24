@@ -9,9 +9,32 @@ import unittest
 from unittest.mock import patch
 
 from plant_setup import access_token
+from test_persistence import temporary_root
 
 
 class PlantTests(unittest.TestCase):
+    def test_persistent_key_is_reused_without_printing_again(self):
+        import contextlib
+        import io
+        with temporary_root() as root, patch.dict(os.environ, {}, clear=True):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                first = access_token(root)
+            self.assertGreaterEqual(len(first), 40)
+            self.assertIn(first, output.getvalue())
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                second = access_token(root)
+            self.assertEqual(first, second)
+            self.assertEqual(output.getvalue(), '')
+
+    def test_build_context_includes_runtime_sources(self):
+        root = Path(__file__).parent
+        allowed = (root / '.dockerignore').read_text().splitlines()
+        for name in ['runtime.py', 'smoke_test.py', 'plant_setup.py', 'plant_nodes.py', 'PlantMilk_LoRA5.json']:
+            self.assertIn('!' + name, allowed)
+            self.assertTrue((root / name).is_file())
+
     def test_optional_lora_bypass_and_active_chain(self):
         calls = []
         class Loader:

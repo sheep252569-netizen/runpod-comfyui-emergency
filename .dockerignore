@@ -2,4 +2,7 @@
 !Dockerfile
 !runtime.py
 !smoke_test.py
+!plant_setup.py
+!plant_nodes.py
+!PlantMilk_LoRA5.json
 !README_日本語.md
