@@ -118,8 +118,9 @@ def main():
             print('PASS: resume, local staging cleanup, original ZIP unchanged, Notebook ZIP source, traversal rejection', flush=True)
 
         # The model is a test fixture only, outside the image and persistent data.
-        model_path = root / 'RealESRGAN_x4plus.pth'
-        urllib.request.urlretrieve('https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth', model_path)
+        model_path = Path(os.environ.get('UPSCALER_TEST_MODEL_PATH', str(root / 'RealESRGAN_x4plus.pth')))
+        if not model_path.exists():
+            urllib.request.urlretrieve('https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth', model_path)
         assert port.original.digest_file(model_path) == MODEL_SHA
         from spandrel import ModelLoader
         descriptor = ModelLoader().load_from_state_dict(torch.load(model_path, map_location='cpu', weights_only=True)).eval()

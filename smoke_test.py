@@ -58,8 +58,10 @@ def main():
         assert json.load(response)["Comfy.Locale"] == "ja"
     with client.open("http://127.0.0.1:8188/object_info/BatchUpscale4K") as response:
         batch = json.load(response)['BatchUpscale4K']['input']['required']
-        assert 'A4縦（2480×3508・300dpi）' in batch['output_format'][0]
-        assert '全体を収める（余白あり）' in batch['fit_mode'][0]
+        def options(spec):
+            return spec[0] if isinstance(spec[0], list) else spec[1]['options']
+        assert 'A4縦（2480×3508・300dpi）' in options(batch['output_format']), batch
+        assert '全体を収める（余白あり）' in options(batch['fit_mode']), batch
     with client.open("http://127.0.0.1:8188/v2/manager/version") as response:
         assert response.status == 200
     request = urllib.request.Request("http://127.0.0.1:8888/api/status",
