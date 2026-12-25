@@ -7,3 +7,8 @@
 !jupyter_model_routes.py
 !PlantMilk_LoRA5.json
 !README_日本語.md
+!upscale_original.py
+!upscale_runpod.py
+!upscale_setup.py
+!test_upscale_ci.py
+!A4_4K_一括高画質化_縦横自動.json

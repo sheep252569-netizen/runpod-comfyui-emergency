@@ -1,0 +1,209 @@
+{
+  "id": "03653dee-e988-45af-852b-0477c99d62ba",
+  "revision": 0,
+  "last_node_id": 3,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        20,
+        100
+      ],
+      "size": [
+        330,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "モデル名",
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "アップスケールモデル",
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "既存のReal-ESRGANを再利用",
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "RealESRGAN_x4plus.pth"
+      ],
+      "widgets_values_named": {
+        "model_name": "RealESRGAN_x4plus.pth"
+      }
+    },
+    {
+      "id": 2,
+      "type": "BatchUpscale4K",
+      "pos": [
+        400,
+        100
+      ],
+      "size": [
+        510,
+        470
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "高画質化モデル",
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "入力フォルダー・ZIP",
+          "name": "source",
+          "type": "COMBO",
+          "widget": {
+            "name": "source"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "画面への収め方",
+          "name": "fit_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "fit_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "切抜き位置",
+          "name": "crop_position",
+          "type": "COMBO",
+          "widget": {
+            "name": "crop_position"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "サブフォルダーも処理",
+          "name": "include_subfolders",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "include_subfolders"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "まとめZIPを保存",
+          "name": "make_download_zip",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "make_download_zip"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "出力サイズ・縦横",
+          "name": "output_format",
+          "type": "COMBO",
+          "widget": {
+            "name": "output_format"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "処理結果",
+          "name": "処理結果",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": null
+        }
+      ],
+      "title": "一括高画質化：A4縦・横・自動／4K",
+      "properties": {
+        "Node name for S&R": "BatchUpscale4K"
+      },
+      "widgets_values": [
+        "upscale_4k",
+        "余白なし（切り抜き）",
+        "上寄せ",
+        true,
+        true,
+        "自動（元画像の縦横に合わせてA4）"
+      ],
+      "widgets_values_named": {
+        "source": "Notebook ZIP: 4K_demo.zip",
+        "fit_mode": "余白なし（切り抜き）",
+        "crop_position": "中央",
+        "include_subfolders": true,
+        "make_download_zip": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        20,
+        270
+      ],
+      "size": [
+        330,
+        440
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使い方：A4・4K／縦横選択・一括処理",
+      "properties": {},
+      "widgets_values": [
+        "1. inputへZIPをアップロードして選ぶ\n2. 出力サイズ・縦横を選ぶ\n3. 実行する\n\n自動：縦画像→A4縦／横画像→A4横。正方形は縦。\nA4：2480×3508または3508×2480、300dpi。\n余白なしは縦横比を維持してはみ出す部分を切抜き。\n顔を残すには上寄せ。顔の自動認識ではありません。\n\n元画像は変更しません。出力：/workspace-global/output/A4_300dpi/\n4Kは別フォルダー。サイズ変更時は別の出力になります。"
+      ],
+      "widgets_values_named": {
+        "text": "1. 画像をまとめたZIPをPaperspaceのFilesへアップロード\n2. sourceで「Notebook ZIP: ファイル名」を選ぶ\n3. 実行ボタンを1回押す\n\n出力はすべて3840×2160（横向き16:9）のPNGです。\n縦横比を維持。余白なしでは、はみ出す部分を切り抜きます。\n全体を残すときは「全体を収める（余白あり）」を選びます。\n中央／上寄せ／下寄せ／左寄せ／右寄せを選択可能。\n\nZIP・フォルダーの全画像を順番に処理し、途中再開に対応。\n元画像は変更しません。\n出力先：ComfyUI/output/4K_3840x2160/\nまとめZIPも同じ場所に保存します。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "UPSCALE_MODEL"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8,
+      "offset": [
+        550,
+        45
+      ]
+    }
+  },
+  "version": 0.4
+}

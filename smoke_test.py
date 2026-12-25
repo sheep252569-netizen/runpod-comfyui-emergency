@@ -3,6 +3,8 @@ import argparse
 import http.cookiejar
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 import time
 import urllib.error
@@ -41,6 +43,7 @@ def main():
     with client.open("http://127.0.0.1:8188/object_info") as response:
         info = json.load(response)
         assert "KSampler" in info
+        assert "BatchUpscale4K" in info
         assert info['RunPodOptionalLoRA']['input']['required']['lora_name'][0][0] == 'None'
     with client.open("http://127.0.0.1:8188/default_workflow") as response:
         default = json.load(response)
@@ -53,6 +56,10 @@ def main():
             assert by_id[source]['outputs'][source_slot]['type'] == by_id[target]['inputs'][target_slot]['type'] == kind
     with client.open("http://127.0.0.1:8188/settings") as response:
         assert json.load(response)["Comfy.Locale"] == "ja"
+    with client.open("http://127.0.0.1:8188/object_info/BatchUpscale4K") as response:
+        batch = json.load(response)['BatchUpscale4K']['input']['required']
+        assert 'A4縦（2480×3508・300dpi）' in batch['output_format'][0]
+        assert '全体を収める（余白あり）' in batch['fit_mode'][0]
     with client.open("http://127.0.0.1:8188/v2/manager/version") as response:
         assert response.status == 200
     request = urllib.request.Request("http://127.0.0.1:8888/api/status",
@@ -82,6 +89,11 @@ def main():
         print("PASS: ComfyUI, Manager, JupyterLab, 日本語設定、UI保存直後のGlobal Volume永続化")
     assert not list((global_path / "models").rglob("*.safetensors"))
     assert not list((global_path / "models").rglob("*.ckpt"))
+    if not args.check_restart:
+        env = os.environ.copy()
+        env['PYTHONPATH'] = '/opt/ComfyUI'
+        subprocess.run([sys.executable, '/opt/boot/test_upscale_ci.py'],
+                       cwd='/opt/ComfyUI', env=env, check=True)
 
 
 if __name__ == "__main__":

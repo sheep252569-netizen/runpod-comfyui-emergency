@@ -29,6 +29,8 @@ def prepare(global_path, runtime_path, state, comfy_root=Path('/opt/ComfyUI')):
     if not saved.exists():
         saved.write_bytes(workflow.read_bytes())
     shutil.copyfile(saved, comfy_root / 'default_workflow.json')
+    from upscale_setup import prepare_upscale
+    prepare_upscale(global_path, runtime_path, state, comfy_root)
     # User-added nodes are kept as source on Global Volume. Dependencies must be
     # baked into the image; never run arbitrary pip/install scripts at startup.
     for child in (global_path / 'custom_nodes').iterdir():
