@@ -21,6 +21,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 import torch
 import folder_paths
+from comfy.cli_args import args as comfy_args
+comfy_args.cpu = True
 import upscale_runpod as port
 
 ORIGINAL_SHA = '24a0547c5c3231c77a85ef616093ccb8e81d51d8218e74b55b18d71bffbd1ace'
@@ -29,6 +31,7 @@ MODEL_SHA = '4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1'
 
 def main():
     torch.set_num_threads(2)
+    assert port.original.comfy.model_management.get_torch_device().type == 'cpu'
     assert hashlib.sha256(Path(port.__file__).with_name('upscale_original.py').read_bytes()).hexdigest() == ORIGINAL_SHA
     model = SimpleNamespace(scale=4, model=SimpleNamespace(state_dict=lambda: {'fixed': torch.tensor([1.0])}))
     calls = []
